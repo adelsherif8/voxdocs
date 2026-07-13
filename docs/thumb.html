@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{width:1200px;height:750px;overflow:hidden;position:relative;color:#211f1a;background:#f3efe6;
+background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,.04) 1px, transparent 0);background-size:22px 22px}
+.wrap{padding:54px 60px;height:100%;display:flex;flex-direction:column}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.5px solid #211f1a;padding-bottom:18px}
+.mark{font-family:'Fraunces',serif;font-weight:600;font-size:3rem;letter-spacing:-.02em;line-height:1}
+.mark b{color:#0f6f60}
+.status{font-size:.82rem;color:#77726a;text-align:right;line-height:1.7}
+.status .d{width:7px;height:7px;border-radius:50%;background:#0f6f60;display:inline-block;margin-right:6px}
+.main{display:flex;gap:44px;flex:1;align-items:center;margin-top:8px}
+.left{flex:1}
+.left h1{font-family:'Fraunces',serif;font-weight:600;font-size:3.1rem;line-height:1.08;letter-spacing:-.02em}
+.left h1 em{font-style:italic;color:#0f6f60}
+.left .sub{font-size:1.12rem;color:#57534b;margin-top:16px;line-height:1.5;max-width:440px}
+.feats{margin-top:26px;display:flex;flex-direction:column;gap:11px}
+.feat{font-size:1rem;color:#3a372f;padding-left:20px;position:relative}
+.feat:before{content:"—";position:absolute;left:0;color:#0f6f60;font-weight:700}
+.card{width:410px;background:#fbf9f4;border:1.5px solid #211f1a;border-radius:3px;padding:24px;box-shadow:10px 10px 0 rgba(33,31,26,.08)}
+.q{font-family:'Fraunces',serif;font-size:1.16rem;font-weight:600;display:flex;gap:9px}
+.q .m{color:#c1553a;font-weight:700}
+.a{margin-top:9px;padding-left:20px;border-left:2px solid #e2ddd1;color:#2c2a24;font-size:.98rem;line-height:1.5}
+.foot{padding-left:20px;margin-top:10px}
+.g{font-size:.74rem;font-weight:600;color:#0f6f60}
+.cite{font-size:.74rem;color:#0f6f60;border-bottom:1px solid rgba(15,111,96,.4);margin-left:10px}
+.cite:before{content:"⌖ "}
+.hr{border-top:1.5px solid #211f1a;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;font-size:.88rem;color:#77726a}
+.stack b{color:#211f1a;font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <span class="mark">Vox<b>Docs</b></span>
+    <div class="status"><div><span class="d"></span>Voice + RAG · live</div><div><span class="d"></span>Whisper · GPT-4o · TTS</div></div>
+  </div>
+  <div class="main">
+    <div class="left">
+      <h1>Ask your documents<br/><em>out loud.</em></h1>
+      <div class="sub">Speak a question — VoxDocs transcribes it, searches your document set, and speaks back a grounded, cited answer.</div>
+      <div class="feats">
+        <div class="feat">Whisper → GPT-4o → OpenAI TTS, in the browser</div>
+        <div class="feat">Retrieval-augmented — every answer cited to its source</div>
+        <div class="feat">Refuses to answer when it's not in the documents</div>
+        <div class="feat">Bring your own docs · traced in Langfuse</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="q"><span class="m">Q</span><span>What is your refund policy?</span></div>
+      <div class="a">We offer a 30-day money-back guarantee on all paid plans; email billing within 30 days to request one.</div>
+      <div class="foot"><span class="g">✓ grounded in the source</span><span class="cite">KB-4 · Billing &amp; Refunds</span></div>
+    </div>
+  </div>
+  <div class="hr">
+    <span class="stack"><b>Python</b> · FastAPI · Whisper · GPT-4o · OpenAI TTS · Langfuse</span>
+    <span>voice + retrieval-augmented answers</span>
+  </div>
+</div>
+</body></html>

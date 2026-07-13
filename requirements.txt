@@ -1,0 +1,5 @@
+openai
+langfuse
+fastapi
+jinja2
+python-multipart

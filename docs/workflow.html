@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{width:1600px;height:600px;overflow:hidden;position:relative;color:#211f1a;background:#f3efe6;
+background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,.04) 1px, transparent 0);background-size:24px 24px}
+.wrap{padding:44px 56px;height:100%;display:flex;flex-direction:column}
+.head{border-bottom:1.5px solid #211f1a;padding-bottom:14px;display:flex;align-items:baseline;gap:16px}
+.mark{font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;letter-spacing:-.02em}
+.mark b{color:#0f6f60}
+.head p{color:#77726a;font-size:1rem}
+.flow{display:flex;align-items:stretch;justify-content:space-between;margin-top:40px;gap:14px}
+.step{flex:1;background:#fbf9f4;border:1.5px solid #211f1a;border-radius:3px;padding:20px 18px;box-shadow:6px 6px 0 rgba(33,31,26,.07);position:relative}
+.step .n{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:#c1553a}
+.step h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;margin:6px 0 6px}
+.step p{font-size:.84rem;color:#57534b;line-height:1.45}
+.arrow{align-self:center;color:#0f6f60;font-size:1.3rem;flex-shrink:0}
+.band{margin-top:34px;border-top:1.5px solid #211f1a;padding-top:20px;display:flex;gap:40px}
+.band .b{flex:1}
+.band h4{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;margin-bottom:5px}
+.band p{font-size:.88rem;color:#57534b;line-height:1.5}
+.band .g{color:#0f6f60;font-weight:600}
+.foot{position:absolute;bottom:22px;left:56px;right:56px;display:flex;justify-content:space-between;font-size:.84rem;color:#77726a}
+.foot b{color:#211f1a}
+</style></head>
+<body><div class="wrap">
+  <div class="head"><span class="mark">Vox<b>Docs</b></span><p>one spoken question → a grounded, cited, spoken answer</p></div>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><h3>Speak</h3><p>Ask out loud in the browser (push-to-talk)</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">02</div><h3>Whisper</h3><p>Speech transcribed to text</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">03</div><h3>Retrieve</h3><p>Embed the question, pull the most relevant passages</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">04</div><h3>Answer</h3><p>GPT-4o answers only from those passages, and cites them</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">05</div><h3>Speak back</h3><p>OpenAI TTS reads the answer aloud</p></div>
+  </div>
+  <div class="band">
+    <div class="b"><h4>Grounded &amp; honest</h4><p><span class="g">Anti-hallucination guard:</span> the model answers only from retrieved passages and returns an honest "not in the documents" when the answer isn't there — every claim carries a citation.</p></div>
+    <div class="b"><h4>Bring your own docs · traced</h4><p>Paste any document to extend the knowledge base on the fly. Every turn traced in Langfuse — STT, retrieval, LLM, and TTS, with latency.</p></div>
+  </div>
+  <div class="foot"><span><b>Python</b> · FastAPI · Whisper · GPT-4o · OpenAI TTS · Langfuse</span><span>voice + RAG</span></div>
+</div></body></html>

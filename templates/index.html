@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VoxDocs — Talk to Your Documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+:root{
+  --paper:#f3efe6; --card:#fbf9f4; --ink:#211f1a; --muted:#77726a; --line:#e2ddd1;
+  --accent:#0f6f60; --warm:#c1553a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(0,0,0,.035) 1px, transparent 0);background-size:22px 22px;}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 40px}
+/* masthead */
+.mast{border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.title{display:flex;align-items:baseline;gap:12px}
+.title .mark{font-family:'Fraunces',serif;font-weight:600;font-size:2.4rem;letter-spacing:-.02em;line-height:1}
+.title .mark b{color:var(--accent);font-weight:600}
+.title .tag{font-size:.9rem;color:var(--muted);max-width:280px;padding-bottom:3px}
+.status{display:flex;gap:16px;font-size:.76rem;color:var(--muted);align-items:center}
+.status b{color:var(--ink);font-weight:600}
+.status .d{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px;vertical-align:middle}
+.status .d.off{background:#c9b45a}
+.lead{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:500;color:#3a372f;max-width:620px;margin:2px 0 24px;line-height:1.45}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:34px}
+/* conversation */
+.transcript{min-height:280px}
+.exchange{margin-bottom:26px}
+.q{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.q .qm{color:var(--warm);font-size:.9rem;font-weight:700;flex-shrink:0}
+.a{margin-top:8px;padding-left:22px;border-left:2px solid var(--line);color:#2c2a24;font-size:1.02rem}
+.a.pending{color:var(--muted)}
+.foot{padding-left:22px;margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cite{font-size:.74rem;color:var(--accent);border-bottom:1px solid rgba(15,111,96,.4);cursor:default}
+.cite:before{content:"⌖ "}
+.tagline{font-size:.72rem;font-weight:600;letter-spacing:.02em}
+.tagline.y{color:var(--accent)}
+.tagline.n{color:var(--warm)}
+.hello{color:var(--muted);font-size:1rem;font-family:'Fraunces',serif;padding:18px 0}
+/* ask bar */
+.askbar{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:20px;border-top:1.5px solid var(--ink)}
+.mic{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);cursor:pointer;font-size:1.05rem;color:var(--ink);background:var(--card);flex-shrink:0;display:grid;place-items:center;transition:.15s}
+.mic:hover{background:var(--ink);color:var(--paper)}
+.mic.rec{background:var(--warm);border-color:var(--warm);color:#fff;animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,85,58,.4)}70%{box-shadow:0 0 0 13px rgba(193,85,58,0)}100%{box-shadow:0 0 0 0 rgba(193,85,58,0)}}
+.mic:disabled{opacity:.4;cursor:default}
+.txt{flex:1;display:flex;gap:0;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--card)}
+.txt input{flex:1;background:transparent;border:none;color:var(--ink);padding:12px 14px;font-size:.96rem;font-family:inherit}
+.txt input:focus{outline:none}
+.txt button{background:var(--ink);color:var(--paper);border:none;padding:0 16px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.8rem;padding:6px 12px;border:1px solid var(--line);border-radius:2px;background:transparent;color:#4a463e;cursor:pointer}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.lat{font-size:.72rem;color:#9a958b;margin-top:12px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+/* rail */
+.rail h3{font-family:'Fraunces',serif;font-size:1.02rem;font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rail{font-size:.9rem}
+.doc{display:flex;gap:8px;align-items:center;padding:5px 0;color:#43403a}
+.doc i{color:var(--muted);font-size:.85rem}
+.kbn{font-size:.78rem;color:var(--muted);font-weight:400}
+.add{margin-top:22px}
+.add input,.add textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);padding:9px 11px;font-size:.86rem;font-family:inherit;margin-bottom:8px}
+.add textarea{resize:vertical;min-height:64px}
+.add input:focus,.add textarea:focus{outline:none;border-color:var(--ink)}
+.addbtn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:2px;padding:10px;font-weight:600;font-size:.86rem;cursor:pointer;letter-spacing:.01em}
+.addbtn:hover{background:#0c5a4e}
+.src{margin-top:22px}
+.passage{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin-bottom:12px;font-size:.82rem;color:#57534b}
+.passage.hit{border-left-color:var(--accent)}
+.passage .h{font-size:.7rem;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between;font-weight:500}
+.passage .h b{color:var(--ink)}
+.muted{color:var(--muted);font-size:.82rem}
+.lf{display:inline-flex;gap:6px;font-size:.74rem;color:var(--accent);margin-top:12px;text-decoration:none;border-bottom:1px solid rgba(15,111,96,.35)}
+.colophon{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <div class="title">
+      <span class="mark">Vox<b>Docs</b></span>
+      <span class="tag">a voice assistant that answers from your documents</span>
+    </div>
+    <div class="status">
+      <span><span class="d {{ '' if mode=='openai' else 'off' }}"></span>{{ 'Voice + RAG' if mode=='openai' else 'Text mode' }}</span>
+      <span><span class="d {{ '' if langfuse else 'off' }}"></span>{{ 'Traced' if langfuse else 'Local' }}</span>
+    </div>
+  </div>
+
+  <p class="lead">Ask a question out loud. VoxDocs transcribes it, searches your document set, and speaks back an answer grounded in the source — with a citation, or an honest “I couldn't find that.”</p>
+
+  <div class="cols">
+    <!-- conversation -->
+    <div>
+      <div class="transcript" id="feed">
+        <div class="hello" id="startbox">Tap the microphone and ask something — or choose a question below.</div>
+      </div>
+      <div class="askbar">
+        <button class="mic" id="mic" onclick="toggleMic()" title="Tap to talk"><i class="fa-solid fa-microphone"></i></button>
+        <div class="txt">
+          <input id="tin" placeholder="Type a question…" autocomplete="off"/>
+          <button onclick="sendText()"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="chips" id="samples"></div>
+      <div class="lat" id="lat"></div>
+    </div>
+
+    <!-- rail -->
+    <div class="rail">
+      <h3>The document set <span class="kbn" id="kbcount">· {{ chunks }} passages</span></h3>
+      <div id="kbdocs">
+        {% for d in docs %}<div class="doc"><i class="fa-solid fa-file-lines"></i> {{ d }}</div>{% endfor %}
+      </div>
+
+      <div class="add">
+        <h3>Add your own</h3>
+        <input id="doctitle" placeholder="Document title"/>
+        <textarea id="doctext" placeholder="Paste any text, then ask about it by voice…"></textarea>
+        <button class="addbtn" onclick="addDoc()">Add to the set</button>
+      </div>
+
+      <div class="src">
+        <h3>Sources · last answer</h3>
+        <div id="sources"><div class="muted">Retrieved passages appear here once you ask something.</div></div>
+        <a class="lf" id="lf" target="_blank" style="display:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open trace in Langfuse</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="colophon">
+    <span>Whisper · GPT-4o · OpenAI TTS · retrieval-augmented, cited answers</span>
+    <span>built by Adel Atya</span>
+  </div>
+</div>
+
+<script>
+const SAMPLES = {{ samples|tojson }};
+const $ = id => document.getElementById(id);
+let recording=false, mediaRecorder, chunks=[], busy=false, LIVE = {{ 'true' if mode=='openai' else 'false' }};
+
+$('samples').innerHTML = SAMPLES.map(s=>`<span class="chip" onclick="ask('${s.replace(/'/g,"\\'")}')">${s}</span>`).join('');
+$('tin').addEventListener('keydown',e=>{ if(e.key==='Enter') sendText(); });
+function sendText(){ const t=$('tin').value.trim(); if(!t)return; $('tin').value=''; ask(t); }
+
+function newExchange(question){
+  if($('startbox')) $('startbox').remove();
+  const wrap=document.createElement('div'); wrap.className='exchange';
+  wrap.innerHTML=`<div class="q"><span class="qm">Q</span><span>${escapeHtml(question)}</span></div>
+                  <div class="a pending" data-a><i class="fa-solid fa-spinner fa-spin"></i> searching the documents…</div>
+                  <div class="foot" data-foot></div>`;
+  $('feed').appendChild(wrap); wrap.scrollIntoView({behavior:'smooth',block:'end'}); return wrap;
+}
+
+async function ask(text){
+  if(busy) return; busy=true;
+  const ex = newExchange(text);
+  try{
+    const r=await fetch('/ask/text',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+    render(await r.json(), ex);
+  }catch(e){ ex.querySelector('[data-a]').textContent='Error: '+e; }
+  finally{ busy=false; }
+}
+
+function render(d, ex){
+  const a=ex.querySelector('[data-a]'), foot=ex.querySelector('[data-foot]');
+  a.classList.remove('pending');
+  if(d.error){ a.textContent=d.error; return; }
+  a.textContent=d.answer;
+  const g = d.grounded ? '<span class="tagline y">✓ grounded in the source</span>'
+                       : '<span class="tagline n">⚠ not found in the documents</span>';
+  const cites=(d.cited||[]).map(c=>`<span class="cite">${c.id} · ${escapeHtml(c.doc)}</span>`).join('');
+  foot.innerHTML = g + cites;
+  // sources
+  $('sources').innerHTML=(d.retrieved||[]).map(c=>{
+    const hit=(d.cited||[]).some(x=>x.id===c.id);
+    return `<div class="passage ${hit?'hit':''}"><div class="h"><span><b>${c.id}</b> · ${escapeHtml(c.doc)}</span><span>${c.score}</span></div>${escapeHtml(c.text)}</div>`;
+  }).join('');
+  const l=d.latency||{};
+  $('lat').textContent = l.total? `speech-to-text ${l.stt||0}ms · retrieve + answer ${l.llm||0}ms · text-to-speech ${l.tts||0}ms · ${l.total}ms total` : '';
+  if(d.trace_url){ $('lf').style.display='inline-flex'; $('lf').href=d.trace_url; }
+  if(d.reply_audio){ new Audio('data:audio/mp3;base64,'+d.reply_audio).play().catch(()=>{}); }
+  else if(d.answer && 'speechSynthesis' in window){ const u=new SpeechSynthesisUtterance(d.answer); u.rate=1.03; speechSynthesis.speak(u); }
+}
+
+async function toggleMic(){
+  if(!LIVE){ const ex=newExchange('(voice)'); ex.querySelector('[data-a]').textContent='Voice needs the live API key — type your question instead.'; return; }
+  if(recording){ mediaRecorder.stop(); recording=false; $('mic').classList.remove('rec'); $('mic').innerHTML='<i class="fa-solid fa-microphone"></i>'; return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder=new MediaRecorder(stream); chunks=[];
+    mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+    mediaRecorder.onstop=async()=>{ const blob=new Blob(chunks,{type:'audio/webm'}); stream.getTracks().forEach(t=>t.stop()); await sendVoice(blob); };
+    mediaRecorder.start(); recording=true; $('mic').classList.add('rec'); $('mic').innerHTML='<i class="fa-solid fa-stop"></i>';
+  }catch(e){ const ex=newExchange('(voice)'); ex.querySelector('[data-a]').textContent='Microphone access denied — you can type instead.'; }
+}
+async function sendVoice(blob){
+  if(busy) return; busy=true;
+  const ex=newExchange('…');
+  try{
+    const fd=new FormData(); fd.append('audio', blob, 'audio.webm');
+    const r=await fetch('/ask/voice',{method:'POST',body:fd}); const d=await r.json();
+    if(d.question) ex.querySelector('.q span:last-child').textContent=d.question;
+    render(d, ex);
+  }catch(e){ ex.querySelector('[data-a]').textContent='Error: '+e; }
+  finally{ busy=false; }
+}
+
+async function addDoc(){
+  const title=$('doctitle').value.trim(), text=$('doctext').value.trim();
+  if(text.length<20){ alert('Paste at least a couple of sentences.'); return; }
+  const r=await fetch('/add-doc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,text})});
+  const d=await r.json(); if(d.error){ alert(d.error); return; }
+  $('kbcount').textContent='· '+d.total_chunks+' passages';
+  $('kbdocs').innerHTML=d.docs.map(x=>`<div class="doc"><i class="fa-solid fa-file-lines"></i> ${escapeHtml(x)}</div>`).join('');
+  $('doctext').value=''; $('doctitle').value='';
+  const ex=newExchange('Added: '+(title||'your document')); ex.querySelector('[data-a]').classList.remove('pending');
+  ex.querySelector('[data-a]').innerHTML=`Added <b>${escapeHtml(title||'your document')}</b> to the set (${d.added_chunks} passage(s)). Ask me about it.`;
+}
+
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+</script>
+</body>
+</html>
