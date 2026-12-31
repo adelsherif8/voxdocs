@@ -1,4 +1,4 @@
-"""OpenAI wrapper: Whisper STT, GPT-4o grounded answers, OpenAI TTS, embeddings.
+"""OpenAI wrapper: Whisper STT, GPT-6 Luna grounded answers, OpenAI TTS, embeddings.
 Degrades to a text + browser-speech fallback when OPENAI_API_KEY is absent.
 """
 
@@ -6,13 +6,23 @@ import os
 import time
 import json
 import math
-import base64
 import hashlib
 
-CHAT_MODEL = os.getenv("VD_MODEL", "gpt-4o")
-TTS_MODEL = os.getenv("VD_TTS_MODEL", "tts-1")
+def _current(name, new):
+    """OpenAI shuts the GPT-4o and GPT-4.1 families down on 14 January 2027; never call one, even if an old env var names it."""
+    return new if not name or name.startswith(("gpt-4o", "gpt-4.1", "gpt-4-", "tts-1")) else name
+
+
+# These models reason by default. Off keeps the demo fast and is what allows a temperature and tools.
+NO_REASONING = {"reasoning_effort": "none"}
+
+CHAT_MODEL = _current(os.getenv("VD_MODEL"), "gpt-6-luna")
+TTS_MODEL = _current(os.getenv("VD_TTS_MODEL"), "gpt-audio-1.5")
 TTS_VOICE = os.getenv("VD_TTS_VOICE", "shimmer")
-STT_MODEL = os.getenv("VD_STT_MODEL", "whisper-1")
+STT_MODEL = os.getenv("VD_STT_MODEL", "whisper-1")  # shuts down 26 February 2027
+# The speech endpoint's models are gone after 6 January 2027, so a chat model reads the text out.
+READ_ALOUD = ("Read the user's text aloud exactly as written, word for word, in a calm, friendly voice. "
+              "Add nothing, skip nothing, and never answer it.")
 EMBED_MODEL = os.getenv("VD_EMBED_MODEL", "text-embedding-3-small")
 
 
@@ -45,7 +55,7 @@ def answer_json(system: str, user: str) -> tuple[dict, dict, int]:
     t0 = time.perf_counter()
     r = _get_client().chat.completions.create(
         model=CHAT_MODEL, temperature=0.2,
-        response_format={"type": "json_object"},
+        response_format={"type": "json_object"}, extra_body=NO_REASONING,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
     )
     ms = int((time.perf_counter() - t0) * 1000)
@@ -55,9 +65,11 @@ def answer_json(system: str, user: str) -> tuple[dict, dict, int]:
 
 def speak(text: str) -> tuple[str, int]:
     t0 = time.perf_counter()
-    r = _get_client().audio.speech.create(model=TTS_MODEL, voice=TTS_VOICE, input=text[:900])
-    audio = r.content if hasattr(r, "content") else r.read()
-    return base64.b64encode(audio).decode(), int((time.perf_counter() - t0) * 1000)
+    r = _get_client().chat.completions.create(
+        model=TTS_MODEL, extra_body={"modalities": ["text", "audio"], "audio": {"voice": TTS_VOICE, "format": "mp3"}},
+        messages=[{"role": "system", "content": READ_ALOUD}, {"role": "user", "content": text[:900]}],
+    )
+    return r.choices[0].message.audio.data, int((time.perf_counter() - t0) * 1000)
 
 
 def embed(texts: list[str]) -> list[list[float]]:

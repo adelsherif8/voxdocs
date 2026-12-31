@@ -32,8 +32,8 @@ def trace_ask(question: str, result: dict, latency: dict) -> str | None:
                     input={"question": question}) as r:
                 r.update(output={"chunks": [c["id"] for c in result.get("retrieved", [])]})
             with lf.start_as_current_observation(
-                    as_type="generation", name="gpt-4o-answer",
-                    model=os.getenv("VD_MODEL", "gpt-4o"), input={"question": question}) as g:
+                    as_type="generation", name="answer",
+                    model=_chat_model(), input={"question": question}) as g:
                 g.update(output={"answer": result.get("answer"),
                                  "grounded": result.get("grounded"),
                                  "cited": [c["id"] for c in result.get("cited", [])]},
@@ -50,3 +50,8 @@ def trace_ask(question: str, result: dict, latency: dict) -> str | None:
         return url
     except Exception:
         return None
+
+
+def _chat_model() -> str:
+    from app.llm import CHAT_MODEL
+    return CHAT_MODEL
